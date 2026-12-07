@@ -1,0 +1,22 @@
+{
+  "port": 3000,
+  "prixPalette": 3000,
+  "googleClientId": "",
+  "fournisseur": {
+    "identifiant": "fournisseur",
+    "motDePasse": "Poule2026!"
+  },
+  "clientsTest": [
+    {
+      "identifiant": "client.test",
+      "motDePasse": "Client2026!",
+      "profil": {
+        "nom": "Boulangerie Test Akwa",
+        "adresse": "Rue Joss, Akwa, Douala",
+        "niu": "M000000000000T",
+        "rccm": "RC/DLA/2026/B/0001",
+        "telephone": "699 00 00 00"
+      }
+    }
+  ]
+}

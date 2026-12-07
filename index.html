@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La poule qui rit · Commandes</title>
+<link rel="icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,700..900,100&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- ============ CONNEXION ============ -->
+<section id="vAuth" class="auth hidden">
+  <div class="auth-art">
+    <div class="tray" aria-hidden="true"></div>
+    <div class="auth-logo"><img src="logo.png" alt="La Poule Qui Rit"></div>
+    <p class="auth-tag">Vos palettes d'œufs, commandées en quelques secondes et suivies en temps réel.</p>
+    <ul class="auth-points">
+      <li><b>3 000 FCFA</b> la palette, prix affiché en direct</li>
+      <li><b>Confirmation</b> de la date de livraison par notification</li>
+    </ul>
+  </div>
+  <div class="auth-panel">
+    <div class="auth-card">
+      <div class="seg" role="tablist">
+        <button role="tab" id="tabLogin" aria-selected="true">Se connecter</button>
+        <button role="tab" id="tabSignup" aria-selected="false">Créer un compte</button>
+      </div>
+      <h1 id="authTitle">Bon retour parmi nous</h1>
+      <form id="authForm" novalidate>
+        <label for="aId">Identifiant ou e-mail</label>
+        <input id="aId" autocomplete="username" required>
+        <label for="aPwd">Mot de passe</label>
+        <input id="aPwd" type="password" autocomplete="current-password" required>
+        <p id="authErr" class="err hidden" role="alert"></p>
+        <button class="btn btn-red wide" id="authBtn" type="submit">Se connecter</button>
+      </form>
+      <div id="googleBox" class="hidden">
+        <div class="or"><span>ou</span></div>
+        <div id="gBtn" class="gbtn"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPLICATION ============ -->
+<div id="vApp" class="hidden">
+  <header class="top">
+    <a class="brand" href="#"><img src="icone.png" alt=""><span>La Poule<br>Qui Rit</span></a>
+    <span class="live" id="live" title="Connexion temps réel"><i></i><span>En direct</span></span>
+    <div class="top-r">
+      <button class="bell" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z"/></svg><b id="bellN" class="hidden">0</b></button>
+      <span class="who" id="who"></span>
+      <button class="btn btn-ghost sm" id="logout">Déconnexion</button>
+    </div>
+    <div class="drawer" id="drawer" role="dialog" aria-label="Notifications">
+      <div class="drawer-h"><strong>Notifications</strong><button class="link" id="readAll">Tout marquer comme lu</button></div>
+      <div id="notifList"></div>
+    </div>
+  </header>
+
+  <!-- ---------- CLIENT ---------- -->
+  <main id="vClient" class="hidden">
+    <section class="hero">
+      <div class="hero-in">
+        <h1>Passer une commande</h1>
+        <p>Remplissez vos informations, choisissez le nombre de palettes : le montant se calcule tout seul.</p>
+      </div>
+    </section>
+    <div class="wrap">
+      <div id="banner"></div>
+      <div class="order">
+        <form class="card form" id="oForm" novalidate>
+          <h2>Vos informations</h2>
+          <div class="g2">
+            <div><label for="fNom">Nom ou raison sociale *</label><input id="fNom" autocomplete="organization"></div>
+            <div><label for="fTel">Téléphone</label><input id="fTel" type="tel" autocomplete="tel" placeholder="6XX XX XX XX"></div>
+            <div class="full"><label for="fAdr">Adresse de livraison *</label><input id="fAdr" autocomplete="street-address"></div>
+            <div><label for="fNiu">NIU *</label><input id="fNiu" placeholder="Numéro d'identifiant unique"></div>
+            <div><label for="fRccm">RCCM *</label><input id="fRccm" placeholder="RC/DLA/2024/B/0000"></div>
+          </div>
+          <h2 class="mt">Votre commande</h2>
+          <div class="g2">
+            <div>
+              <label for="fQte">Nombre de palettes *</label>
+              <div class="step">
+                <button type="button" id="minus" aria-label="Une palette de moins">−</button>
+                <input id="fQte" type="number" inputmode="numeric" min="1" step="1" value="1">
+                <button type="button" id="plus" aria-label="Une palette de plus">+</button>
+              </div>
+              <div class="chips" id="chips"></div>
+            </div>
+            <div><label for="fDate">Livraison souhaitée *</label><input id="fDate" type="date"></div>
+          </div>
+          <p id="oErr" class="err hidden" role="alert"></p>
+        </form>
+
+        <aside class="ticket" aria-live="polite">
+          <div class="ticket-top">
+            <span>Montant à payer</span>
+            <strong id="tTotal">3 000 FCFA</strong>
+            <em id="tCalc">1 palette × 3 000 FCFA</em>
+          </div>
+          <div class="pallets" id="pallets" aria-hidden="true"></div>
+          <dl class="ticket-sum">
+            <div><dt>Prix unitaire</dt><dd id="tUnit">3 000 FCFA</dd></div>
+            <div><dt>Livraison souhaitée</dt><dd id="tDate">—</dd></div>
+          </dl>
+          <button class="btn btn-red wide big" id="oBtn" form="oForm" type="submit">Commander</button>
+          <p class="fine">La date est confirmée par La poule qui rit à l'acceptation de votre commande.</p>
+        </aside>
+      </div>
+
+      <section class="card mt reveal">
+        <div class="row-h"><h2>Mes commandes</h2><span class="muted" id="myCount"></span></div>
+        <div id="myOrders" class="olist"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ---------- FOURNISSEUR ---------- -->
+  <main id="vSupp" class="hidden">
+    <section class="hero hero-supp">
+      <div class="hero-in">
+        <h1>Tableau des commandes</h1>
+        <p id="suppSub">Les nouvelles commandes arrivent ici en temps réel.</p>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </section>
+    <div class="wrap">
+      <div class="toolbar">
+        <div class="seg" id="filters">
+          <button data-f="attente" aria-selected="true">En attente <b id="cAtt"></b></button>
+          <button data-f="acceptee" aria-selected="false">Acceptées</button>
+          <button data-f="livree" aria-selected="false">Livrées</button>
+          <button data-f="tout" aria-selected="false">Toutes</button>
+        </div>
+        <input id="search" type="search" placeholder="Rechercher un client, NIU, RCCM, n° de commande…" aria-label="Rechercher">
+        <button class="btn btn-ghost" id="csv">Exporter (CSV)</button>
+      </div>
+      <div id="sOrders" class="olist"></div>
+      <details class="card mt pwd">
+        <summary>Changer mon mot de passe</summary>
+        <form id="pwdForm" class="g2" novalidate>
+          <div><label for="pOld">Mot de passe actuel</label><input id="pOld" type="password" autocomplete="current-password"></div>
+          <div><label for="pNew">Nouveau mot de passe</label><input id="pNew" type="password" autocomplete="new-password"></div>
+          <p id="pMsg" class="full fine"></p>
+          <div class="full"><button class="btn btn-black" type="submit">Enregistrer</button></div>
+        </form>
+      </details>
+    </div>
+  </main>
+  <footer class="foot"><img src="icone.png" alt=""> La Poule Qui Rit · Commandes de palettes d'œufs</footer>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
